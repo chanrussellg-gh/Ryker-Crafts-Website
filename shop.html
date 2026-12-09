@@ -1,167 +1,170 @@
-<!-- Group #_ APP DEV FINALS WEBSITE -->
-<!-- CHAN, LUMBANG, ALONZO, FLORES, MENDOZA -->
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ryker Crafts | Shop</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel&family=Cormorant+SC:wght@400;700&family=Playfair+Display&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ryker Crafts | Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel&family=Cormorant+SC:wght@400;700&family=Playfair+Display&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
 
-  <div class="navbar">
-    <span class="logo">Ryker Crafts</span>
-    <a href="index.html">HOME</a>
-    <a href="shop.html" class="active">SHOP</a>
-    <a href="about.html">ABOUT US</a>
-  </div>
-
-  <div class="content">
-    <div class="toolbar">
-      <select>
-        <option>Category</option>
-        <option>Gloves &amp; Gauntlets</option>
-        <option>Head &amp; Neck</option>
-        <option>Weapons</option>
-        <option>Armor &amp; Padding</option>
-      </select>
-      <input class="search-input" type="text" placeholder="Search Products">
-      <button class="search-btn">Search</button>
+  <header class="navbar">
+    <a class="logo" href="index.html"><span>Ryker Crafts</span></a>
+    <nav class="nav-links">
+      <a href="index.html" class="">HOME</a>
+      <a href="shop.html" class="active">SHOP</a>
+      <a href="about.html" class="">ABOUT US</a>
+    </nav>
+    <div class="nav-right">
+      <button class="icon-btn" type="button" title="Shopping Cart" onclick="openCartDrawer()">🛒 <span class="cart-badge">0</span></button>
+      <button class="icon-btn" type="button" title="Account Profile" onclick="openProfileModal()">♙</button>
+      <button class="icon-btn" type="button" title="Menu, Order Tracker and Settings" onclick="openMenuDrawer()">☰</button>
     </div>
+  </header>
 
+<main class="content">
+  <div class="toolbar">
+    <select id="categoryFilter" onchange="filterShop()"><option value="all">All Categories</option><option value="weapons">Weapons</option><option value="protective gear">Protective Gear</option><option value="utilities">Utilities</option><option value="merchandise">Merchandise</option></select>
+    <input class="search-input" id="searchInput" type="text" placeholder="Search Products">
+    <button class="search-btn" type="button" onclick="filterShop()">Search</button>
+  </div>
+  <section id="offersSection">
     <h2 class="shop-title">Special Offers</h2>
     <div class="offers">
-      <span class="arrow">&#9664;</span>
-      <div class="offer-list">
-        <div class="offer-card">
-          <div class="image-box offer-img">Product Image</div>
-          <div class="offer-info">
-            <div>
-              <p>Spes Lobster Gloves V3</p>
-              <p>$238.00</p>
+      <button class="arrow" type="button" onclick="moveOffers(-1)">&#9664;</button>
+      <div class="offer-viewport">
+        <div class="offer-track" id="offerTrack">
+          <div class="offer-card" onclick="openProductModal('offer-1')">
+            <div class="image-box offer-img">
+              <span class="img-placeholder" style="display:block">Special Offer 1 (images/offer-1.jpg)</span>
             </div>
-            <a class="ext-btn" href="https://www.facebook.com/rykercrafts" target="_blank" title="View on Facebook">&#8599;</a>
-          </div>
-        </div>
-        <div class="offer-card">
-          <div class="image-box offer-img">Product Image</div>
-          <div class="offer-info">
-            <div>
-              <p>Red Dragon HEMA Jacket</p>
-              <p>$249.00</p>
+            <div class="product-info">
+              <p class="name">Special Offer 1</p>
+              <div class="price-row"><span class="price-tag">₱238.00</span>
+              <button type="button" class="quick-add-btn" onclick="event.stopPropagation();addToCart('offer-1',1)">+ Cart</button></div>
             </div>
-            <a class="ext-btn" href="https://www.facebook.com/rykercrafts" target="_blank" title="View on Facebook">&#8599;</a>
+          </div>
+          <div class="offer-card" onclick="openProductModal('offer-2')">
+            <div class="image-box offer-img">
+              <span class="img-placeholder" style="display:block">Special Offer 2 (images/offer-2.jpg)</span>
+            </div>
+            <div class="product-info">
+              <p class="name">Special Offer 2</p>
+              <div class="price-row"><span class="price-tag">₱249.00</span>
+              <button type="button" class="quick-add-btn" onclick="event.stopPropagation();addToCart('offer-2',1)">+ Cart</button></div>
+            </div>
+          </div>
+          <div class="offer-card" onclick="openProductModal('offer-3')">
+            <div class="image-box offer-img">
+              <span class="img-placeholder" style="display:block">Special Offer 3 (images/offer-3.jpg)</span>
+            </div>
+            <div class="product-info">
+              <p class="name">Special Offer 3</p>
+              <div class="price-row"><span class="price-tag">₱220.00</span>
+              <button type="button" class="quick-add-btn" onclick="event.stopPropagation();addToCart('offer-3',1)">+ Cart</button></div>
+            </div>
+          </div>
+          <div class="offer-card" onclick="openProductModal('offer-4')">
+            <div class="image-box offer-img">
+              <span class="img-placeholder" style="display:block">Special Offer 4 (images/offer-4.jpg)</span>
+            </div>
+            <div class="product-info">
+              <p class="name">Special Offer 4</p>
+              <div class="price-row"><span class="price-tag">₱302.00</span>
+              <button type="button" class="quick-add-btn" onclick="event.stopPropagation();addToCart('offer-4',1)">+ Cart</button></div>
+            </div>
           </div>
         </div>
       </div>
-      <span class="arrow">&#9654;</span>
+      <button class="arrow" type="button" onclick="moveOffers(1)">&#9654;</button>
     </div>
+    <div class="dots offer-dots" id="offerDots">
+      <button class="dot on" type="button" onclick="showOfferSlide(0)"></button>
+      <button class="dot" type="button" onclick="showOfferSlide(1)"></button>
+    </div>
+  </section>
+  <section class="all-products"><h2 id="productsHeading">ALL PRODUCTS</h2><div class="product-list" id="productList">
+      <div class="product" data-category="weapons" onclick="openProductModal('prod-1')">
+        <div class="image-box product-img">
+          <span class="img-placeholder" style="display:block">Weapon 1 (images/product-1.jpg)</span>
+        </div>
+        <div class="product-info">
+          <p class="name">Weapon 1</p>
+          <div class="price-row"><span class="price-tag">₱300.00</span>
+          <button type="button" class="quick-add-btn" onclick="event.stopPropagation();addToCart('prod-1',1)">+ Cart</button></div>
+        </div>
+      </div>
+      <div class="product" data-category="weapons" onclick="openProductModal('prod-2')">
+        <div class="image-box product-img">
+          <span class="img-placeholder" style="display:block">Weapon 2 (images/product-2.jpg)</span>
+        </div>
+        <div class="product-info">
+          <p class="name">Weapon 2</p>
+          <div class="price-row"><span class="price-tag">₱150.00</span>
+          <button type="button" class="quick-add-btn" onclick="event.stopPropagation();addToCart('prod-2',1)">+ Cart</button></div>
+        </div>
+      </div>
+      <div class="product" data-category="protective gear" onclick="openProductModal('prod-3')">
+        <div class="image-box product-img">
+          <span class="img-placeholder" style="display:block">Protective Gear 1 (images/product-3.jpg)</span>
+        </div>
+        <div class="product-info">
+          <p class="name">Protective Gear 1</p>
+          <div class="price-row"><span class="price-tag">₱220.00</span>
+          <button type="button" class="quick-add-btn" onclick="event.stopPropagation();addToCart('prod-3',1)">+ Cart</button></div>
+        </div>
+      </div>
+      <div class="product" data-category="protective gear" onclick="openProductModal('prod-4')">
+        <div class="image-box product-img">
+          <span class="img-placeholder" style="display:block">Protective Gear 2 (images/product-4.jpg)</span>
+        </div>
+        <div class="product-info">
+          <p class="name">Protective Gear 2</p>
+          <div class="price-row"><span class="price-tag">₱110.00</span>
+          <button type="button" class="quick-add-btn" onclick="event.stopPropagation();addToCart('prod-4',1)">+ Cart</button></div>
+        </div>
+      </div>
+      <div class="product" data-category="utilities" onclick="openProductModal('prod-5')">
+        <div class="image-box product-img">
+          <span class="img-placeholder" style="display:block">Utility 1 (images/product-5.jpg)</span>
+        </div>
+        <div class="product-info">
+          <p class="name">Utility 1</p>
+          <div class="price-row"><span class="price-tag">₱45.00</span>
+          <button type="button" class="quick-add-btn" onclick="event.stopPropagation();addToCart('prod-5',1)">+ Cart</button></div>
+        </div>
+      </div>
+      <div class="product" data-category="utilities" onclick="openProductModal('prod-6')">
+        <div class="image-box product-img">
+          <span class="img-placeholder" style="display:block">Utility 2 (images/product-6.jpg)</span>
+        </div>
+        <div class="product-info">
+          <p class="name">Utility 2</p>
+          <div class="price-row"><span class="price-tag">₱60.00</span>
+          <button type="button" class="quick-add-btn" onclick="event.stopPropagation();addToCart('prod-6',1)">+ Cart</button></div>
+        </div>
+      </div>
+      <div class="product" data-category="merchandise" onclick="openProductModal('prod-7')">
+        <div class="image-box product-img">
+          <span class="img-placeholder" style="display:block">Merchandise 1 (images/product-7.jpg)</span>
+        </div>
+        <div class="product-info">
+          <p class="name">Merchandise 1</p>
+          <div class="price-row"><span class="price-tag">₱25.00</span>
+          <button type="button" class="quick-add-btn" onclick="event.stopPropagation();addToCart('prod-7',1)">+ Cart</button></div>
+        </div>
+      </div>
+      <div class="product" data-category="merchandise" onclick="openProductModal('prod-8')">
+        <div class="image-box product-img">
+          <span class="img-placeholder" style="display:block">Merchandise 2 (images/product-8.jpg)</span>
+        </div>
+        <div class="product-info">
+          <p class="name">Merchandise 2</p>
+          <div class="price-row"><span class="price-tag">₱35.00</span>
+          <button type="button" class="quick-add-btn" onclick="event.stopPropagation();addToCart('prod-8',1)">+ Cart</button></div>
+        </div>
+      </div></div>
+  <div id="noResultsMsg" class="no-results" style="display:none"><p>No products found matching your search or category.</p><button class="search-btn" type="button" onclick="resetShopFilter()">Show All Products</button></div></section>
+</main>
 
-    <div class="all-products">
-      <h2>ALL PRODUCTS</h2>
-      <div class="product-list">
-      <div class="product">
-        <div class="image-box product-img">Product Image</div>
-        <div class="product-info">
-          <p class="name">Ryker Heavy HEMA Gauntlets</p>
-          <div class="price-row">
-            <span>$220</span>
-            <a class="ext-btn" href="https://www.facebook.com/rykercrafts" target="_blank" title="View on Facebook">&#8599;</a>
-          </div>
-        </div>
-      </div>
-      <div class="product">
-        <div class="image-box product-img">Product Image</div>
-        <div class="product-info">
-          <p class="name">350N Fencing Mask</p>
-          <div class="price-row">
-            <span>$97</span>
-            <a class="ext-btn" href="https://www.facebook.com/rykercrafts" target="_blank" title="View on Facebook">&#8599;</a>
-          </div>
-        </div>
-      </div>
-      <div class="product">
-        <div class="image-box product-img">Product Image</div>
-        <div class="product-info">
-          <p class="name">Kingston Arms Sport Feder</p>
-          <div class="price-row">
-            <span>$302</span>
-            <a class="ext-btn" href="https://www.facebook.com/rykercrafts" target="_blank" title="View on Facebook">&#8599;</a>
-          </div>
-        </div>
-      </div>
-      <div class="product">
-        <div class="image-box product-img">Product Image</div>
-        <div class="product-info">
-          <p class="name">Knightshop Synthetic Longsword</p>
-          <div class="price-row">
-            <span>$84</span>
-            <a class="ext-btn" href="https://www.facebook.com/rykercrafts" target="_blank" title="View on Facebook">&#8599;</a>
-          </div>
-        </div>
-      </div>
-      <div class="product">
-        <div class="image-box product-img">Product Image</div>
-        <div class="product-info">
-          <p class="name">Red Dragon Shin Guards</p>
-          <div class="price-row">
-            <span>$105</span>
-            <a class="ext-btn" href="https://www.facebook.com/rykercrafts" target="_blank" title="View on Facebook">&#8599;</a>
-          </div>
-        </div>
-      </div>
-      <div class="product">
-        <div class="image-box product-img">Product Image</div>
-        <div class="product-info">
-          <p class="name">Gorget (Throat Protector)</p>
-          <div class="price-row">
-            <span>$34</span>
-            <a class="ext-btn" href="https://www.facebook.com/rykercrafts" target="_blank" title="View on Facebook">&#8599;</a>
-          </div>
-        </div>
-      </div>
-      <div class="product">
-        <div class="image-box product-img">Product Image</div>
-        <div class="product-info">
-          <p class="name">Red Dragon Synthetic Messer</p>
-          <div class="price-row">
-            <span>$97</span>
-            <a class="ext-btn" href="https://www.facebook.com/rykercrafts" target="_blank" title="View on Facebook">&#8599;</a>
-          </div>
-        </div>
-      </div>
-      <div class="product">
-        <div class="image-box product-img">Product Image</div>
-        <div class="product-info">
-          <p class="name">Heavy Practice Buckler</p>
-          <div class="price-row">
-            <span>$45</span>
-            <a class="ext-btn" href="https://www.facebook.com/rykercrafts" target="_blank" title="View on Facebook">&#8599;</a>
-          </div>
-        </div>
-      </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="footer">
-    <div class="contacts">
-      General Inquiries: info@rykercrafts.com<br>
-      Customer Support: support@rykercrafts.com<br>
-      Facebook Messenger: m.me/rykercrafts<br>
-      Instagram: @rykercrafts
-    </div>
-    <div class="links-row">
-      <div><a href="#">Accessibility</a> | <a href="#">Legal Notice</a> | <a href="#">Privacy Policy</a> | <a href="#">Cookie Settings</a></div>
-      <div class="socials">
-        <a href="https://www.facebook.com/rykercrafts" target="_blank">Facebook</a>
-        <a href="https://www.instagram.com/rykercrafts" target="_blank">Instagram</a>
-      </div>
-    </div>
-    <div class="copyright">&copy; 2026 Ryker Crafts. All rights reserved.</div>
-  </div>
-
-</body>
-</html>
+  <footer class="footer">
+    <div class="contacts">General Inquiries: info@rykercrafts.com<br>Customer Support: support@rykercrafts.com<br>Facebook Messenger: m.me/rykercrafts<br>Instagram: @rykercrafts</div>
+    <div class="links-row"><div><a href="#">Accessibility</a> | <a href="#">Legal Notice</a> | <a href="#">Privacy Policy</a> | <a href="#">Cookie Settings</a></div><div class="socials"><a href="https://www.facebook.com/rykercrafts" target="_blank">Facebook</a><a href="https://www.instagram.com/rykercrafts" target="_blank">Instagram</a></div></div>
+    <div class="copyright">© 2026 Ryker Crafts. All rights reserved.</div>
+  </footer>
+  <script src="script.js"></script>
+</body></html>

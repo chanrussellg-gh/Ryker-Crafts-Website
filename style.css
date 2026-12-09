@@ -1,3 +1,4 @@
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -172,6 +173,8 @@ select {
     display: none;
     padding: 10px;
 }
+
+/* Homepage hero slider */
 
 .hero-slider {
     position: relative;
@@ -468,6 +471,16 @@ select {
 
 .product-img {
     height: 130px;
+}
+
+/* Shop product image sizing */
+
+.product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
 }
 
 .product-info {
@@ -934,6 +947,8 @@ select {
     display: none;
 }
 
+/* Tablet */
+
 @media (max-width: 850px) {
     .info-box {
         width: 48%;
@@ -944,7 +959,7 @@ select {
     }
 
     .hero-img {
-        height: 260px;
+        height: 300px;
     }
 
     .text-block,
@@ -952,6 +967,8 @@ select {
         width: 95%;
     }
 }
+
+/* Mobile */
 
 @media (max-width: 650px) {
     .nav-links {
@@ -971,7 +988,7 @@ select {
     }
 
     .hero-img {
-        height: 200px;
+        height: 220px;
     }
 
     .heading-row h2 {
@@ -1038,42 +1055,4 @@ select {
     .icon-btn {
         width: 32px;
     }
-}
-
-
-.hero-img {
-    width: 100%;
-    height: 450px;
-    flex: 0 0 100%;
-    overflow: hidden;
-}
-
-.hero-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-}
-
-
-@media (max-width: 850px) {
-    .hero-img {
-        height: 300px;
-    }
-}
-
-
-@media (max-width: 650px) {
-    .hero-img {
-        height: 220px;
-    }
-}
-
-.product-card img {
-    width: 100%;
-    height: 250px;
-    object-fit: contain;
-    object-position: center;
-    display: block;
 }

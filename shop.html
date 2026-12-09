@@ -2,8 +2,9 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ryker Crafts | Shop</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel&family=Cormorant+SC:wght@400;700&family=Playfair+Display&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
 
+
   <header class="navbar">
-    <a class="logo" href="index.html"><span>Ryker Crafts</span></a>
+    <a class="logo" href="index.html"><img data-image="logo" alt="Ryker Crafts" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span style="display:none">Ryker Crafts</span></a>
     <nav class="nav-links">
       <a href="index.html" class="">HOME</a>
       <a href="shop.html" class="active">SHOP</a>
@@ -15,6 +16,7 @@
       <button class="icon-btn" type="button" title="Menu, Order Tracker and Settings" onclick="openMenuDrawer()">☰</button>
     </div>
   </header>
+
 
 <main class="content">
   <div class="toolbar">
@@ -30,41 +32,45 @@
         <div class="offer-track" id="offerTrack">
           <div class="offer-card" onclick="openProductModal('offer-1')">
             <div class="image-box offer-img">
-              <span class="img-placeholder" style="display:block">Special Offer 1 (images/offer-1.jpg)</span>
+              <img data-image="offer1" alt="Special Offer 1" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+              <span class="img-placeholder">Place Image Here (images/offer-1.jpg)</span>
             </div>
             <div class="product-info">
               <p class="name">Special Offer 1</p>
-              <div class="price-row"><span class="price-tag">₱238.00</span>
+              <div class="price-row"><span class="price-tag">$238.00</span>
               <button type="button" class="quick-add-btn" onclick="event.stopPropagation();addToCart('offer-1',1)">+ Cart</button></div>
             </div>
           </div>
           <div class="offer-card" onclick="openProductModal('offer-2')">
             <div class="image-box offer-img">
-              <span class="img-placeholder" style="display:block">Special Offer 2 (images/offer-2.jpg)</span>
+              <img data-image="offer2" alt="Special Offer 2" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+              <span class="img-placeholder">Place Image Here (images/offer-2.jpg)</span>
             </div>
             <div class="product-info">
               <p class="name">Special Offer 2</p>
-              <div class="price-row"><span class="price-tag">₱249.00</span>
+              <div class="price-row"><span class="price-tag">$249.00</span>
               <button type="button" class="quick-add-btn" onclick="event.stopPropagation();addToCart('offer-2',1)">+ Cart</button></div>
             </div>
           </div>
           <div class="offer-card" onclick="openProductModal('offer-3')">
             <div class="image-box offer-img">
-              <span class="img-placeholder" style="display:block">Special Offer 3 (images/offer-3.jpg)</span>
+              <img data-image="offer3" alt="Special Offer 3" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+              <span class="img-placeholder">Place Image Here (images/offer-3.jpg)</span>
             </div>
             <div class="product-info">
               <p class="name">Special Offer 3</p>
-              <div class="price-row"><span class="price-tag">₱220.00</span>
+              <div class="price-row"><span class="price-tag">$220.00</span>
               <button type="button" class="quick-add-btn" onclick="event.stopPropagation();addToCart('offer-3',1)">+ Cart</button></div>
             </div>
           </div>
           <div class="offer-card" onclick="openProductModal('offer-4')">
             <div class="image-box offer-img">
-              <span class="img-placeholder" style="display:block">Special Offer 4 (images/offer-4.jpg)</span>
+              <img data-image="offer4" alt="Special Offer 4" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+              <span class="img-placeholder">Place Image Here (images/offer-4.jpg)</span>
             </div>
             <div class="product-info">
               <p class="name">Special Offer 4</p>
-              <div class="price-row"><span class="price-tag">₱302.00</span>
+              <div class="price-row"><span class="price-tag">$302.00</span>
               <button type="button" class="quick-add-btn" onclick="event.stopPropagation();addToCart('offer-4',1)">+ Cart</button></div>
             </div>
           </div>
@@ -80,86 +86,95 @@
   <section class="all-products"><h2 id="productsHeading">ALL PRODUCTS</h2><div class="product-list" id="productList">
       <div class="product" data-category="weapons" onclick="openProductModal('prod-1')">
         <div class="image-box product-img">
-          <span class="img-placeholder" style="display:block">Weapon 1 (images/product-1.jpg)</span>
+          <img data-image="product1" alt="Weapon 1" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="img-placeholder">Place Image Here (images/product-1.jpg)</span>
         </div>
         <div class="product-info">
           <p class="name">Weapon 1</p>
-          <div class="price-row"><span class="price-tag">₱300.00</span>
+          <div class="price-row"><span class="price-tag">$300.00</span>
           <button type="button" class="quick-add-btn" onclick="event.stopPropagation();addToCart('prod-1',1)">+ Cart</button></div>
         </div>
       </div>
       <div class="product" data-category="weapons" onclick="openProductModal('prod-2')">
         <div class="image-box product-img">
-          <span class="img-placeholder" style="display:block">Weapon 2 (images/product-2.jpg)</span>
+          <img data-image="product2" alt="Weapon 2" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="img-placeholder">Place Image Here (images/product-2.jpg)</span>
         </div>
         <div class="product-info">
           <p class="name">Weapon 2</p>
-          <div class="price-row"><span class="price-tag">₱150.00</span>
+          <div class="price-row"><span class="price-tag">$150.00</span>
           <button type="button" class="quick-add-btn" onclick="event.stopPropagation();addToCart('prod-2',1)">+ Cart</button></div>
         </div>
       </div>
       <div class="product" data-category="protective gear" onclick="openProductModal('prod-3')">
         <div class="image-box product-img">
-          <span class="img-placeholder" style="display:block">Protective Gear 1 (images/product-3.jpg)</span>
+          <img data-image="product3" alt="Protective Gear 1" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="img-placeholder">Place Image Here (images/product-3.jpg)</span>
         </div>
         <div class="product-info">
           <p class="name">Protective Gear 1</p>
-          <div class="price-row"><span class="price-tag">₱220.00</span>
+          <div class="price-row"><span class="price-tag">$220.00</span>
           <button type="button" class="quick-add-btn" onclick="event.stopPropagation();addToCart('prod-3',1)">+ Cart</button></div>
         </div>
       </div>
       <div class="product" data-category="protective gear" onclick="openProductModal('prod-4')">
         <div class="image-box product-img">
-          <span class="img-placeholder" style="display:block">Protective Gear 2 (images/product-4.jpg)</span>
+          <img data-image="product4" alt="Protective Gear 2" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="img-placeholder">Place Image Here (images/product-4.jpg)</span>
         </div>
         <div class="product-info">
           <p class="name">Protective Gear 2</p>
-          <div class="price-row"><span class="price-tag">₱110.00</span>
+          <div class="price-row"><span class="price-tag">$110.00</span>
           <button type="button" class="quick-add-btn" onclick="event.stopPropagation();addToCart('prod-4',1)">+ Cart</button></div>
         </div>
       </div>
       <div class="product" data-category="utilities" onclick="openProductModal('prod-5')">
         <div class="image-box product-img">
-          <span class="img-placeholder" style="display:block">Utility 1 (images/product-5.jpg)</span>
+          <img data-image="product5" alt="Utility 1" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="img-placeholder">Place Image Here (images/product-5.jpg)</span>
         </div>
         <div class="product-info">
           <p class="name">Utility 1</p>
-          <div class="price-row"><span class="price-tag">₱45.00</span>
+          <div class="price-row"><span class="price-tag">$45.00</span>
           <button type="button" class="quick-add-btn" onclick="event.stopPropagation();addToCart('prod-5',1)">+ Cart</button></div>
         </div>
       </div>
       <div class="product" data-category="utilities" onclick="openProductModal('prod-6')">
         <div class="image-box product-img">
-          <span class="img-placeholder" style="display:block">Utility 2 (images/product-6.jpg)</span>
+          <img data-image="product6" alt="Utility 2" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="img-placeholder">Place Image Here (images/product-6.jpg)</span>
         </div>
         <div class="product-info">
           <p class="name">Utility 2</p>
-          <div class="price-row"><span class="price-tag">₱60.00</span>
+          <div class="price-row"><span class="price-tag">$60.00</span>
           <button type="button" class="quick-add-btn" onclick="event.stopPropagation();addToCart('prod-6',1)">+ Cart</button></div>
         </div>
       </div>
       <div class="product" data-category="merchandise" onclick="openProductModal('prod-7')">
         <div class="image-box product-img">
-          <span class="img-placeholder" style="display:block">Merchandise 1 (images/product-7.jpg)</span>
+          <img data-image="product7" alt="Merchandise 1" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="img-placeholder">Place Image Here (images/product-7.jpg)</span>
         </div>
         <div class="product-info">
           <p class="name">Merchandise 1</p>
-          <div class="price-row"><span class="price-tag">₱25.00</span>
+          <div class="price-row"><span class="price-tag">$25.00</span>
           <button type="button" class="quick-add-btn" onclick="event.stopPropagation();addToCart('prod-7',1)">+ Cart</button></div>
         </div>
       </div>
       <div class="product" data-category="merchandise" onclick="openProductModal('prod-8')">
         <div class="image-box product-img">
-          <span class="img-placeholder" style="display:block">Merchandise 2 (images/product-8.jpg)</span>
+          <img data-image="product8" alt="Merchandise 2" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="img-placeholder">Place Image Here (images/product-8.jpg)</span>
         </div>
         <div class="product-info">
           <p class="name">Merchandise 2</p>
-          <div class="price-row"><span class="price-tag">₱35.00</span>
+          <div class="price-row"><span class="price-tag">$35.00</span>
           <button type="button" class="quick-add-btn" onclick="event.stopPropagation();addToCart('prod-8',1)">+ Cart</button></div>
         </div>
       </div></div>
   <div id="noResultsMsg" class="no-results" style="display:none"><p>No products found matching your search or category.</p><button class="search-btn" type="button" onclick="resetShopFilter()">Show All Products</button></div></section>
 </main>
+
 
   <footer class="footer">
     <div class="contacts">General Inquiries: info@rykercrafts.com<br>Customer Support: support@rykercrafts.com<br>Facebook Messenger: m.me/rykercrafts<br>Instagram: @rykercrafts</div>

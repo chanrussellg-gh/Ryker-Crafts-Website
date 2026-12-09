@@ -167,6 +167,16 @@ function setFormError(elementId, message) {
   errorBox.style.display = message ? "block" : "none";
 }
 
+function loadPageImages() {
+  var pageImages = document.querySelectorAll("img[data-image]");
+  for (var i = 0; i < pageImages.length; i++) {
+    var imageKey = pageImages[i].getAttribute("data-image");
+    if (imageFiles[imageKey]) {
+      pageImages[i].src = imageFolder + imageFiles[imageKey];
+    }
+  }
+}
+
 function showToast(message) {
   var toast = document.getElementById("rykerToast");
   if (!toast) return;
@@ -224,11 +234,11 @@ function openProductModal(productId) {
   modalQuantity = 1;
   document.getElementById("pmTitle").textContent = activeProduct.name;
   document.getElementById("pmCategory").textContent = activeProduct.category;
-  document.getElementById("pmPrice").textContent = "₱" + activeProduct.price.toFixed(2);
+  document.getElementById("pmPrice").textContent = "$" + activeProduct.price.toFixed(2);
   document.getElementById("pmDesc").textContent = activeProduct.desc;
   document.getElementById("pmQty").textContent = modalQuantity;
   document.getElementById("pmImgBox").innerHTML =
-    '<span class="img-placeholder" style="display:block;color:#9299a3">' + activeProduct.name + ' (' + imageFolder + activeProduct.img + ')</span>';
+    '<img src="' + imageFolder + activeProduct.img + '" alt="' + activeProduct.name + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><span class="img-placeholder" style="display:none">' + activeProduct.name + '</span>';
   openPanel("productModal");
 }
 
@@ -313,12 +323,12 @@ function renderCartDrawer() {
   var html = "";
   for (var i = 0; i < cart.length; i++) {
     var item = cart[i];
-    html += '<div class="cart-item"><div class="cart-item-info"><h4>' + item.name + '</h4><p>₱' + item.price.toFixed(2) + ' each | Line: ₱' + (item.price * item.qty).toFixed(2) + '</p></div><div class="cart-item-controls"><button class="cart-mini-btn" onclick="updateCartItemQty(' + i + ',-1)">-</button><span>' + item.qty + '</span><button class="cart-mini-btn" onclick="updateCartItemQty(' + i + ',1)">+</button><button class="cart-mini-btn" onclick="removeCartItem(' + i + ')">×</button></div></div>';
+    html += '<div class="cart-item"><div class="cart-item-info"><h4>' + item.name + '</h4><p>$' + item.price.toFixed(2) + ' each | Line: $' + (item.price * item.qty).toFixed(2) + '</p></div><div class="cart-item-controls"><button class="cart-mini-btn" onclick="updateCartItemQty(' + i + ',-1)">-</button><span>' + item.qty + '</span><button class="cart-mini-btn" onclick="updateCartItemQty(' + i + ',1)">+</button><button class="cart-mini-btn" onclick="removeCartItem(' + i + ')">×</button></div></div>';
   }
   list.innerHTML = html;
   var subtotal = cartSubtotal(cart);
   var shipping = 15;
-  footer.innerHTML = '<div class="cart-summary-row"><span>Subtotal</span><span>₱' + subtotal.toFixed(2) + '</span></div><div class="cart-summary-row"><span>Standard Shipping</span><span>₱15.00</span></div><div class="cart-summary-row total"><span>Total</span><span>₱' + (subtotal + shipping).toFixed(2) + '</span></div><button class="primary-gold-btn full-button" onclick="checkoutCart()">' + (getUser() ? "Checkout Now" : "Continue to Checkout") + '</button><button class="search-btn full-button" onclick="clearCart()">Clear Cart</button>';
+  footer.innerHTML = '<div class="cart-summary-row"><span>Subtotal</span><span>$' + subtotal.toFixed(2) + '</span></div><div class="cart-summary-row"><span>Standard Shipping</span><span>$15.00</span></div><div class="cart-summary-row total"><span>Total</span><span>$' + (subtotal + shipping).toFixed(2) + '</span></div><button class="primary-gold-btn full-button" onclick="checkoutCart()">' + (getUser() ? "Checkout Now" : "Continue to Checkout") + '</button><button class="search-btn full-button" onclick="clearCart()">Clear Cart</button>';
 }
 
 function checkoutCart() {
@@ -338,7 +348,7 @@ function renderGuestCheckout() {
   var total = cartSubtotal(cart) + 15;
   document.getElementById("cartDrawerTitle").textContent = "Guest Checkout";
   list.innerHTML = '<p class="form-note">Checking out as a guest. You can also log in or create an account from the profile button.</p>' +
-    '<form novalidate onsubmit="submitGuestOrder(event)"><div id="gcError" class="form-error" style="display:none"></div><div class="form-group"><label>Full Name</label><input id="gcName" required></div><div class="form-group"><label>Contact (Email or Cell Number)</label><input id="gcContact" placeholder="e.g., name@email.com or 09171234567" required></div><div class="form-group"><label>Delivery Address</label><input id="gcAddress" required></div><div class="form-group"><label>Payment Method</label><select id="gcPayment"><option>GCash / Maya</option><option>Cash on Delivery (COD)</option><option>Credit / Debit Card</option><option>Bank Transfer</option></select></div><p class="cart-summary-row total">Total including shipping: ₱' + total.toFixed(2) + '</p><button class="primary-gold-btn full-button">Place Guest Order</button><button type="button" class="search-btn full-button" onclick="renderCartDrawer()">Back to Cart</button></form>';
+    '<form novalidate onsubmit="submitGuestOrder(event)"><div id="gcError" class="form-error" style="display:none"></div><div class="form-group"><label>Full Name</label><input id="gcName" required></div><div class="form-group"><label>Contact (Email or Cell Number)</label><input id="gcContact" placeholder="e.g., name@email.com or 09171234567" required></div><div class="form-group"><label>Delivery Address</label><input id="gcAddress" required></div><div class="form-group"><label>Payment Method</label><select id="gcPayment"><option>GCash / Maya</option><option>Cash on Delivery (COD)</option><option>Credit / Debit Card</option><option>Bank Transfer</option></select></div><p class="cart-summary-row total">Total including shipping: $' + total.toFixed(2) + '</p><button class="primary-gold-btn full-button">Place Guest Order</button><button type="button" class="search-btn full-button" onclick="renderCartDrawer()">Back to Cart</button></form>';
   footer.innerHTML = "";
 }
 
@@ -561,7 +571,7 @@ function renderOrderTracker() {
   for (var i = 0; i < orders.length; i++) {
     var order = orders[i];
     var labels = ["Placed", "Packing", "Shipped", "Delivered"];
-    html += '<div class="order-card"><div class="order-card-header"><b>Order #' + order.id + '</b><b>₱' + Number(order.total).toFixed(2) + '</b></div><p class="muted">' + order.date + '</p><p>' + order.items + '</p><p class="muted">Customer: ' + order.customer + '<br>Payment: ' + order.payment + '<br>Ship to: ' + order.address + '<br>Contact: ' + order.contact + '</p><div class="tracker-steps">';
+    html += '<div class="order-card"><div class="order-card-header"><b>Order #' + order.id + '</b><b>$' + Number(order.total).toFixed(2) + '</b></div><p class="muted">' + order.date + '</p><p>' + order.items + '</p><p class="muted">Customer: ' + order.customer + '<br>Payment: ' + order.payment + '<br>Ship to: ' + order.address + '<br>Contact: ' + order.contact + '</p><div class="tracker-steps">';
     for (var j = 0; j < labels.length; j++) html += '<span class="tracker-step ' + (order.step >= j + 1 ? "done" : "") + '">' + labels[j] + '</span>';
     html += '</div>';
     if (order.step < 4) html += '<button class="quick-add-btn full-button" onclick="advanceOrderStep(' + i + ')">Simulate Next Delivery Stage</button>';
@@ -694,6 +704,7 @@ window.addEventListener("resize", updateOfferDots);
 
 window.addEventListener("DOMContentLoaded", function () {
   createSharedUI();
+  loadPageImages();
   updateCartBadge();
   applySavedTheme();
   updateOfferDots();

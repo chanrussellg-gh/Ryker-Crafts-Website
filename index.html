@@ -1,91 +1,51 @@
-<!-- Group #_ APP DEV FINALS WEBSITE -->
-<!-- CHAN, LUMBANG, ALONZO, FLORES, MENDOZA -->
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ryker Crafts | Home</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel&family=Cormorant+SC:wght@400;700&family=Playfair+Display&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ryker Crafts | Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel&family=Cormorant+SC:wght@400;700&family=Playfair+Display&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
 
-  <div class="navbar">
-    <span class="logo">Ryker Crafts</span>
-    <a href="index.html" class="active">HOME</a>
-    <a href="shop.html">SHOP</a>
-    <a href="about.html">ABOUT US</a>
-  </div>
-
-  <div class="content">
-    <div class="image-box hero-img">Slideshow Image</div>
-    <div class="dots">
-      <span class="dot on"></span>
-      <span class="dot"></span>
-      <span class="dot"></span>
+  <header class="navbar">
+    <a class="logo" href="index.html"><span>Ryker Crafts</span></a>
+    <nav class="nav-links">
+      <a href="index.html" class="active">HOME</a>
+      <a href="shop.html" class="">SHOP</a>
+      <a href="about.html" class="">ABOUT US</a>
+    </nav>
+    <div class="nav-right">
+      <button class="icon-btn" type="button" title="Shopping Cart" onclick="openCartDrawer()">🛒 <span class="cart-badge">0</span></button>
+      <button class="icon-btn" type="button" title="Account Profile" onclick="openProfileModal()">♙</button>
+      <button class="icon-btn" type="button" title="Menu, Order Tracker and Settings" onclick="openMenuDrawer()">☰</button>
     </div>
+  </header>
 
-    <div class="section">
-      <div class="heading-row">
-        <div class="line short"></div>
-        <h2>Welcome</h2>
-        <div class="line"></div>
-      </div>
-      <p class="text-block">
-        Ryker Crafts is a Filipino brand that makes HEMA (Historical European Martial Arts) gear.
-        We create protective equipment and training tools for martial artists, reenactors, and enthusiasts
-        who want gear that is safe, sturdy, and fairly priced.
-      </p>
-
-      <div class="heading-row">
-        <div class="line short"></div>
-        <h2>Our Products</h2>
-        <div class="line"></div>
-      </div>
-      <p class="text-block">
-        Everything we sell is made for training and sparring. Here is a quick look at what you can find in our shop.
-      </p>
-
-      <div class="info-row">
-        <div class="info-box">
-          <h3>Protective Gear</h3>
-          <p>Gauntlets, gloves, shin guards, gorgets, and jackets that protect you in every sparring session.</p>
-        </div>
-        <div class="info-box">
-          <h3>Head Protection</h3>
-          <p>Fencing masks rated for the force of HEMA practice, built for comfort and visibility.</p>
-        </div>
-        <div class="info-box">
-          <h3>Training Weapons</h3>
-          <p>Feders, synthetic longswords, and messers that feel like the real thing while keeping partners safe.</p>
-        </div>
-        <div class="info-box">
-          <h3>Bucklers</h3>
-          <p>Heavy practice bucklers for sword-and-buckler drills and sparring.</p>
-        </div>
-      </div>
-
-      <p class="center"><a class="btn-link" href="shop.html">Visit the Shop</a></p>
+<main class="content">
+  <section class="hero-slider" id="heroSlider">
+    <button class="arrow hero-arrow prev" type="button" onclick="changeSlide(-1)">&#9664;</button>
+    <div class="hero-track" id="heroTrack">
+      <div class="image-box hero-img"><span class="img-placeholder" style="display:block">Hero Image 1 (images/hero-1.jpg)</span></div>
+      <div class="image-box hero-img"><span class="img-placeholder" style="display:block">Hero Image 2 (images/hero-2.jpg)</span></div>
+      <div class="image-box hero-img"><span class="img-placeholder" style="display:block">Hero Image 3 (images/hero-3.jpg)</span></div>
     </div>
-  </div>
-
-  <div class="footer">
-    <div class="contacts">
-      General Inquiries: info@rykercrafts.com<br>
-      Customer Support: support@rykercrafts.com<br>
-      Facebook Messenger: m.me/rykercrafts<br>
-      Instagram: @rykercrafts
+    <button class="arrow hero-arrow next" type="button" onclick="changeSlide(1)">&#9654;</button>
+  </section>
+  <div class="dots" id="heroDots"><button class="dot on" type="button" onclick="showSlide(0)"></button><button class="dot" type="button" onclick="showSlide(1)"></button><button class="dot" type="button" onclick="showSlide(2)"></button></div>
+  <section class="section">
+    <div class="heading-row"><div class="line short"></div><h2>Welcome</h2><div class="line"></div></div>
+    <p class="text-block">Ryker Crafts is a Filipino brand that makes HEMA (Historical European Martial Arts) gear. We create protective equipment and training tools for martial artists, reenactors, and enthusiasts who want gear that is safe, sturdy, and fairly priced.</p>
+    <div class="heading-row"><div class="line short"></div><h2>Our Products</h2><div class="line"></div></div>
+    <p class="text-block">Everything we sell is made for training and sparring. Here is a quick look at what you can find in our shop.</p>
+    <div class="info-row">
+      <div class="info-box"><h3>Protective Gear</h3><p>Gauntlets, gloves, shin guards, gorgets, and jackets that protect you in every sparring session.</p></div>
+      <div class="info-box"><h3>Head Protection</h3><p>Fencing masks rated for the force of HEMA practice, built for comfort and visibility.</p></div>
+      <div class="info-box"><h3>Training Weapons</h3><p>Feders, synthetic longswords, and messers that feel like the real thing while keeping partners safe.</p></div>
+      <div class="info-box"><h3>Utilities &amp; Merch</h3><p>Padded sword bags, blade maintenance kits, club shirts, and embroidered HEMA patches for everyday training.</p></div>
     </div>
-    <div class="links-row">
-      <div><a href="#">Accessibility</a> | <a href="#">Legal Notice</a> | <a href="#">Privacy Policy</a> | <a href="#">Cookie Settings</a></div>
-      <div class="socials">
-        <a href="https://www.facebook.com/rykercrafts" target="_blank">Facebook</a>
-        <a href="https://www.instagram.com/rykercrafts" target="_blank">Instagram</a>
-      </div>
-    </div>
-    <div class="copyright">&copy; 2026 Ryker Crafts. All rights reserved.</div>
-  </div>
+    <p class="center"><a class="btn-link" href="shop.html">Visit the Shop</a></p>
+  </section>
+</main>
 
-</body>
-</html>
+  <footer class="footer">
+    <div class="contacts">General Inquiries: info@rykercrafts.com<br>Customer Support: support@rykercrafts.com<br>Facebook Messenger: m.me/rykercrafts<br>Instagram: @rykercrafts</div>
+    <div class="links-row"><div><a href="#">Accessibility</a> | <a href="#">Legal Notice</a> | <a href="#">Privacy Policy</a> | <a href="#">Cookie Settings</a></div><div class="socials"><a href="https://www.facebook.com/rykercrafts" target="_blank">Facebook</a><a href="https://www.instagram.com/rykercrafts" target="_blank">Instagram</a></div></div>
+    <div class="copyright">© 2026 Ryker Crafts. All rights reserved.</div>
+  </footer>
+  <script src="script.js"></script>
+</body></html>

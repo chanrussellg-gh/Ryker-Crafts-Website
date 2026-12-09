@@ -1,58 +1,40 @@
-<!-- Group #_ APP DEV FINALS WEBSITE -->
-<!-- CHAN, LUMBANG, ALONZO, FLORES, MENDOZA -->
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ryker Crafts | About Us</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel&family=Cormorant+SC:wght@400;700&family=Playfair+Display&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ryker Crafts | About Us</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel&family=Cormorant+SC:wght@400;700&family=Playfair+Display&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
 
-  <div class="navbar">
-    <span class="logo">Ryker Crafts</span>
-    <a href="index.html">HOME</a>
-    <a href="shop.html">SHOP</a>
-    <a href="about.html" class="active">ABOUT US</a>
-  </div>
-
-  <div class="content">
-    <div class="section">
-      <div class="heading-row">
-        <div class="line short"></div>
-        <h2>ABOUT US</h2>
-        <div class="line"></div>
-      </div>
-      <p class="text-block">
-        Ryker Crafts is a Filipino-made HEMA gear manufacturer, dedicated to providing high-quality, durable,
-        and affordable gear for martial artists, reenactors, and enthusiasts.
-      </p>
-      <p class="text-block">
-        We bridge the gap between historical accuracy and modern manufacturing techniques, ensuring every piece
-        of equipment we craft is battle-ready and built to last. Our mission is to grow the HEMA community in
-        the Philippines and beyond by making accessible, superior-grade protection and training tools.
-      </p>
+  <header class="navbar">
+    <a class="logo" href="index.html"><span>Ryker Crafts</span></a>
+    <nav class="nav-links">
+      <a href="index.html" class="">HOME</a>
+      <a href="shop.html" class="">SHOP</a>
+      <a href="about.html" class="active">ABOUT US</a>
+    </nav>
+    <div class="nav-right">
+      <button class="icon-btn" type="button" title="Shopping Cart" onclick="openCartDrawer()">🛒 <span class="cart-badge">0</span></button>
+      <button class="icon-btn" type="button" title="Account Profile" onclick="openProfileModal()">♙</button>
+      <button class="icon-btn" type="button" title="Menu, Order Tracker and Settings" onclick="openMenuDrawer()">☰</button>
     </div>
-  </div>
+  </header>
 
-  <div class="footer">
-    <div class="contacts">
-      General Inquiries: info@rykercrafts.com<br>
-      Customer Support: support@rykercrafts.com<br>
-      Facebook Messenger: m.me/rykercrafts<br>
-      Instagram: @rykercrafts
-    </div>
-    <div class="links-row">
-      <div><a href="#">Accessibility</a> | <a href="#">Legal Notice</a> | <a href="#">Privacy Policy</a> | <a href="#">Cookie Settings</a></div>
-      <div class="socials">
-        <a href="https://www.facebook.com/rykercrafts" target="_blank">Facebook</a>
-        <a href="https://www.instagram.com/rykercrafts" target="_blank">Instagram</a>
-      </div>
-    </div>
-    <div class="copyright">&copy; 2026 Ryker Crafts. All rights reserved.</div>
+<main class="content"><section class="section">
+  <div class="heading-row"><div class="line short"></div><h2>About Us</h2><div class="line"></div></div>
+  <p class="text-block">Ryker Crafts is a Filipino-made HEMA gear manufacturer, dedicated to providing high-quality, durable, and affordable gear for martial artists, reenactors, and enthusiasts.</p>
+  <p class="text-block">We bridge the gap between historical accuracy and modern manufacturing techniques, ensuring every piece of equipment we craft is battle-ready and built to last. Our mission is to grow the HEMA community in the Philippines and beyond by making accessible, superior-grade protection and training tools.</p>
+  <p class="text-block">Founded by practitioners who understand the demands of full-speed sparring and daily club drills, our workshop tests every design for impact resistance, mobility, and long-term comfort. Whether you are stepping onto the floor for your very first lesson or preparing for competitive tournaments, Ryker Crafts stands behind the gear you trust.</p>
+  <div class="heading-row"><div class="line short"></div><h2>Terms of Service: Deliveries & Returns</h2><div class="line"></div></div>
+  <p class="text-block">Please review our standard shipping, delivery, and return policies below before placing an order with Ryker Crafts.</p>
+  <div class="tos-box">
+    <h3>1. Order Processing & Dispatch</h3><p>In-stock items are processed and packed within 2 to 4 business days after payment confirmation. Made-to-order or custom-sized protective gear requires 1 to 3 weeks of workshop production prior to dispatch.</p>
+    <h3>2. Domestic & International Shipping</h3><p>Nationwide deliveries across the Philippines typically arrive within 3 to 7 business days via our partner couriers. International orders are shipped with tracking and generally take 7 to 21 business days depending on customs clearance in the destination country.</p>
+    <h3>3. Damaged or Defective Items</h3><p>All equipment is inspected before leaving our workshop. If your order arrives damaged in transit or has a manufacturing defect, please contact support@rykercrafts.com within 7 days of delivery with clear photos so we can arrange a replacement or repair at no extra cost.</p>
+    <h3>4. Returns & Size Exchanges</h3><p>Unused, unwashed items in their original packaging may be returned or exchanged for a different size within 14 days of receipt. Return shipping fees for size exchanges or change-of-mind returns are shouldered by the buyer. Custom-fitted gear and clearance items are final sale unless defective.</p>
   </div>
+</section></main>
 
-</body>
-</html>
+  <footer class="footer">
+    <div class="contacts">General Inquiries: info@rykercrafts.com<br>Customer Support: support@rykercrafts.com<br>Facebook Messenger: m.me/rykercrafts<br>Instagram: @rykercrafts</div>
+    <div class="links-row"><div><a href="#">Accessibility</a> | <a href="#">Legal Notice</a> | <a href="#">Privacy Policy</a> | <a href="#">Cookie Settings</a></div><div class="socials"><a href="https://www.facebook.com/rykercrafts" target="_blank">Facebook</a><a href="https://www.instagram.com/rykercrafts" target="_blank">Instagram</a></div></div>
+    <div class="copyright">© 2026 Ryker Crafts. All rights reserved.</div>
+  </footer>
+  <script src="script.js"></script>
+</body></html>

@@ -454,13 +454,10 @@ select {
     cursor: pointer;
 }
 
-.offer-img {
-    height: 170px;
-}
-
 .product-list {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
 }
 
 .all-products {
@@ -475,25 +472,39 @@ select {
 }
 
 .product {
-    width: 23%;
-    margin: 1%;
+    min-width: 0;
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
     cursor: pointer;
 }
 
+/* Square image boxes on the shop page */
+
+.offer-img,
 .product-img {
-    height: 130px;
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    background: #fff;
 }
 
-/* Shop product image sizing */
-
+.offer-img img,
 .product-img img {
+    position: absolute;
+    inset: 0;
+}
+
+/* Keep the shop centred so the squares don't get oversized */
+
+.toolbar,
+.all-products {
     width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: center;
-    display: block;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.offers {
+    max-width: 860px;
+    margin: 0 auto;
 }
 
 .product-info {
@@ -634,9 +645,12 @@ select {
 }
 
 .product-modal-img {
-    width: 100%;
-    height: 280px;
-    background: #f0f2f5;
+    width: min(100%, 50vh);
+    aspect-ratio: 1 / 1;
+    align-self: center;
+    flex-shrink: 0;
+    position: relative;
+    background: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -644,6 +658,8 @@ select {
 }
 
 .product-modal-img img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: contain;
@@ -967,8 +983,8 @@ select {
         width: 48%;
     }
 
-    .product {
-        width: 31.3%;
+    .product-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .text-block,
@@ -1038,8 +1054,13 @@ select {
         flex: 0 0 98%;
     }
 
-    .product {
-        width: 48%;
+    .product-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .offers {
+        max-width: 460px;
     }
 
     .toolbar {
@@ -1069,8 +1090,8 @@ select {
 }
 
 @media (max-width: 380px) {
-    .product {
-        width: 98%;
+    .product-list {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .heading-row h2 {

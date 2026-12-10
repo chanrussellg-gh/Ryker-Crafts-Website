@@ -46,18 +46,29 @@ if (pageWasRefreshed) {
 }
 
 var products = [
-  {id:"prod-1",name:"Weapon 1",price:300,category:"Weapons",img:imageFiles.product1,desc:"Tempered spring-steel training blade built for tournament sparring and historical fencing drills."},
-  {id:"prod-2",name:"Weapon 2",price:150,category:"Weapons",img:imageFiles.product2,desc:"High-impact synthetic training sword ideal for beginner drills, solo forms, and controlled partner work."},
-  {id:"prod-3",name:"Protective Gear 1",price:220,category:"Protective Gear",img:imageFiles.product3,desc:"Heavy clamshell sparring gauntlets engineered to protect fingers and thumbs against full-force strikes."},
-  {id:"prod-4",name:"Protective Gear 2",price:110,category:"Protective Gear",img:imageFiles.product4,desc:"350N rated HEMA fencing mask with reinforced mesh and padded bib for dependable head protection."},
-  {id:"prod-5",name:"Utility 1",price:45,category:"Utilities",img:imageFiles.product5,desc:"Heavy-duty padded gear bag and blade carrier designed to organize and transport all your training equipment."},
-  {id:"prod-6",name:"Utility 2",price:60,category:"Utilities",img:imageFiles.product6,desc:"Steel maintenance kit with rust-preventative oil, sanding blocks, and leather grip wrap."},
-  {id:"prod-7",name:"Merchandise 1",price:25,category:"Merchandise",img:imageFiles.product7,desc:"Official Ryker Crafts breathable cotton club shirt featuring our signature Saber-R emblem."},
-  {id:"prod-8",name:"Merchandise 2",price:35,category:"Merchandise",img:imageFiles.product8,desc:"Embroidered Ryker Crafts jacket patch and enamel pin collector set."},
-  {id:"offer-1",name:"Special Offer 1",price:238,category:"Protective Gear",img:imageFiles.offer1,desc:"Heavy-duty sparring bundle crafted for maximum hand and wrist protection during high-intensity HEMA bouts."},
-  {id:"offer-2",name:"Special Offer 2",price:249,category:"Protective Gear",img:imageFiles.offer2,desc:"Reinforced padded sparring jacket offering 350N puncture resistance and tailored mobility."},
-  {id:"offer-3",name:"Special Offer 3",price:220,category:"Protective Gear",img:imageFiles.offer3,desc:"Articulated gauntlet plates designed to absorb heavy steel impacts without restricting grip."},
-  {id:"offer-4",name:"Special Offer 4",price:302,category:"Weapons",img:imageFiles.offer4,desc:"Tournament-grade steel feder balanced for responsive blade control and safe flex."}
+  {id:"prod-1",name:"Gambenson",price:8000,category:"Weapons",img:imageFiles.product1,desc:"Protective padded gambeson designed for HEMA training and sparring."},
+
+  {id:"prod-2",name:"Skirt",price:4000,category:"Weapons",img:imageFiles.product2,desc:"Training skirt designed for comfortable movement during HEMA practice."},
+
+  {id:"prod-3",name:"CHFG Clamshell Gloves",price:12000,category:"Protective Gear",img:imageFiles.product3,desc:"Clamshell sparring gloves designed to protect the hands and fingers during HEMA training."},
+
+  {id:"prod-4",name:"Wukusi Rattlesnake Overlay",price:3500,category:"Protective Gear",img:imageFiles.product4,desc:"Protective overlay designed to provide additional protection during sparring."},
+
+  {id:"prod-5",name:"Arm Guards",price:2000,category:"Utilities",img:imageFiles.product5,desc:"Protective arm guards for additional coverage during training and sparring."},
+
+  {id:"prod-6",name:"Longsword Sheath",price:2000,category:"Utilities",img:imageFiles.product6,desc:"A sheath designed for storing and transporting your longsword."},
+
+  {id:"prod-7",name:"Synthetic Longsword",price:6000,category:"Merchandise",img:imageFiles.product7,desc:"Synthetic training longsword designed for practice and controlled sparring."},
+
+  {id:"prod-8",name:"Arming Sword",price:7000,category:"Merchandise",img:imageFiles.product8,desc:"Arming sword suitable for historical fencing practice."},
+
+  {id:"offer-1",name:"HF Armoury, Black Knights",price:24000,category:"Protective Gear",img:imageFiles.offer1,desc:"Special offer featuring HF Armoury Black Knights equipment."},
+
+  {id:"offer-2",name:"Feder Sword",price:30000,category:"Weapons",img:imageFiles.offer2,desc:"Feder sword designed for HEMA training and sparring."},
+
+  {id:"offer-3",name:"Steel Sparring Saber",price:32000,category:"Weapons",img:imageFiles.offer3,desc:"Steel sparring saber designed for historical fencing practice."},
+
+  {id:"offer-4",name:"CHFG, Gabriels",price:25000,category:"Protective Gear",img:imageFiles.offer4,desc:"Special offer featuring CHFG Gabriels equipment."}
 ];
 
 var activeProduct = null;
